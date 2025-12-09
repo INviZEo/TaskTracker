@@ -57,6 +57,9 @@ public class TaskServiceImpl implements TaskService {
         if (task.getId() == null) {
             throw new IllegalArgumentException("id задачи не может быть null");
         }
+        if (!taskRepository.existsById(task.getId())) {
+            throw new TaskNotFoundException("Задача c id = " + task.getId() + " не найдена");
+        }
         return taskRepository.save(task);
     }
 
